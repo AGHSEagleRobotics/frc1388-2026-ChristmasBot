@@ -23,11 +23,10 @@ public class DriveCommands extends Command {
         addRequirements(m_driveTrainSubsystem);
     }
 
-    // Applies the speed supplier value from the controller to the power in the drive train subsystem
+    // Applies the speed supplier value from the controller to the power in the drive train subsystem with a deadband
     public void applyPower() {
-        double power = m_speed.get();
-        m_speed = MathUtil.applyDeadband(m_speed, DEADBAND);
+        Double power = m_speed.get();
+        power = MathUtil.applyDeadband(power, DEADBAND);
         m_driveTrainSubsystem.setPower(power);
     }
-
 }
