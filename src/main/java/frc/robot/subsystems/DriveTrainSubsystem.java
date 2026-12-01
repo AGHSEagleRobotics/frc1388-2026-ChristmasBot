@@ -25,7 +25,10 @@ public class DriveTrainSubsystem extends SubsystemBase {
   public DriveTrainSubsystem() {
 
     m_libby.setInverted(true);
-    m_luffy.setInverted(true);
+    // m_luffy.setInverted(true);
+    m_luffy.follow(m_libby);
+
+    m_rafeal.follow(m_rob);
 
   }
 
