@@ -11,6 +11,8 @@ import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
 import frc.robot.subsystems.DriveTrainSubsystem;
 import frc.robot.commands.DriveCommands;
+import frc.robot.subsystems.DriveDashboard;
+
 
 public class RobotContainer {
 
@@ -21,7 +23,7 @@ public class RobotContainer {
   private final XboxController driverController = new XboxController(0);
 
   public RobotContainer() {
-
+ DriveDashboard.init();
     m_driveTrainSubsystem.setDefaultCommand(
       new DriveCommands(
     m_driveTrainSubsystem, 

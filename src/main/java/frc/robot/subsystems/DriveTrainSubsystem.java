@@ -8,7 +8,7 @@ import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.math.MathUtil;
 import frc.robot.DriveTrainConstants.PowerConstants;
-
+import frc.robot.subsystems.DriveDashboard;
 import frc.robot.DriveTrainConstants.OperatorConstants;
 
 import com.ctre.phoenix.motorcontrol.can.WPI_VictorSPX;
@@ -37,8 +37,8 @@ public class DriveTrainSubsystem extends SubsystemBase {
   }
 
   public void setPower(double leftPower, double rightPower) {
-    double scaledLeft = MathUtil.clamp(leftPower * PowerConstants.kLeftMultiplier, -1.0, 1.0);
-    double scaledRight = MathUtil.clamp(leftPower * PowerConstants.kLeftMultiplier, -1.0, 1.0);
+    double scaledLeft = MathUtil.clamp(leftPower *  DriveDashboard.getLeftMultiplier(), -1.0, 1.0);
+    double scaledRight = MathUtil.clamp(leftPower * DriveDashboard.getRightMultiplier(), -1.0, 1.0);
     // double power = 0.5;
     m_libby.set(ControlMode.PercentOutput, scaledLeft);
     m_rob.set(ControlMode.PercentOutput, scaledRight);
