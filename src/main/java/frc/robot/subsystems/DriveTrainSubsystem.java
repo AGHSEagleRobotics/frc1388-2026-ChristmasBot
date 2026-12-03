@@ -15,32 +15,32 @@ import com.ctre.phoenix.motorcontrol.can.WPI_TalonSRX;
 import com.ctre.phoenix.motorcontrol.ControlMode;
 
 public class DriveTrainSubsystem extends SubsystemBase {
-  private final WPI_VictorSPX m_luffy = new WPI_VictorSPX(OperatorConstants.LEFT_FRONT_MOTOR);
-  private final WPI_VictorSPX m_rafeal = new WPI_VictorSPX(OperatorConstants.RIGHT_FRONT_MOTOR);
-  private final WPI_TalonSRX m_rob = new WPI_TalonSRX(OperatorConstants.RIGHT_BACK_MOTOR);
-  private final WPI_TalonSRX m_libby = new WPI_TalonSRX(OperatorConstants.LEFT_BACK_MOTOR);
+  private final WPI_TalonSRX m_LFMotorController = new WPI_TalonSRX(OperatorConstants.LEFT_FRONT_MOTOR_CONTROLLER);
+  private final WPI_TalonSRX m_RFMotorController = new WPI_TalonSRX(OperatorConstants.RIGHT_FRONT_MOTOR_CONTROLLER);
+  private final WPI_VictorSPX m_RBMotorController = new WPI_VictorSPX(OperatorConstants.RIGHT_BACK_MOTOR_CONTROLLER);
+  private final WPI_VictorSPX m_LBMotorController = new WPI_VictorSPX(OperatorConstants.LEFT_BACK_MOTOR_CONTROLLER);
  
 
 
   /** Creates a new DriveTrainSubsystem. */
   public DriveTrainSubsystem() {
 
-    m_libby.setInverted(true);
+    m_LBMotorController.setInverted(true);
    
-    m_luffy.setInverted(true);
+    m_LFMotorController.setInverted(true);
 
-    m_luffy.follow(m_libby);
+    m_LFMotorController.follow(m_LBMotorController);
 
-    m_rafeal.follow(m_rob);
+    m_RFMotorController.follow(m_RBMotorController);
 
   }
 
   public void setPower(double leftPower, double rightPower) {
     double scaledLeft = MathUtil.clamp(leftPower * DriveDashboard.getLeftMultiplier(), -1.0, 1.0);
-    double scaledRight = MathUtil.clamp(leftPower * DriveDashboard.getRightMultiplier(), -1.0, 1.0);
+    double scaledRight = MathUtil.clamp(rightPower * DriveDashboard.getRightMultiplier(), -1.0, 1.0);
     // double power = 0.5;
-    m_libby.set(ControlMode.PercentOutput, scaledLeft);
-    m_rob.set(ControlMode.PercentOutput, scaledRight);
+    m_LBMotorController.set(ControlMode.PercentOutput, scaledLeft);
+    m_RBMotorController.set(ControlMode.PercentOutput, scaledRight);
   }
 
   @Override
