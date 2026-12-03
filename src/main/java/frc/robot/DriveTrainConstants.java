@@ -23,8 +23,8 @@ public final class DriveTrainConstants {
   }
   public static class PowerConstants {
 
-    public static final double kLeftMultiplier = 2;
-    public static final double kRightMultiplier = 2.2;
+    public static final double kLeftMultiplier = 0.5;
+    public static final double kRightMultiplier = 0.5;
 
     
   }
