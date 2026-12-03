@@ -6,6 +6,8 @@ package frc.robot.subsystems;
 
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import edu.wpi.first.wpilibj2.command.Command;
+import edu.wpi.first.math.MathUtil;
+import frc.robot.DriveTrainConstants.PowerConstants;
 
 import frc.robot.DriveTrainConstants.OperatorConstants;
 
@@ -26,18 +28,20 @@ public class DriveTrainSubsystem extends SubsystemBase {
 
     m_libby.setInverted(true);
     // m_luffy.setInverted(true);
+    m_luffy.setInverted(true);
+
     m_luffy.follow(m_libby);
 
     m_rafeal.follow(m_rob);
 
   }
 
-  public void setPower(double power) {
+  public void setPower(double leftPower, double rightPower) {
+    double scaledLeft = MathUtil.clamp(leftPower * PowerConstants.kLeftMultiplier, -1.0, 1.0);
+    double scaledRight = MathUtil.clamp(leftPower * PowerConstants.kLeftMultiplier, -1.0, 1.0);
     // double power = 0.5;
-    m_libby.set(ControlMode.PercentOutput, power);
-    m_luffy.set(ControlMode.PercentOutput, power);
-    m_rafeal.set(ControlMode.PercentOutput, power);
-    m_rob.set(ControlMode.PercentOutput, power);
+    m_libby.set(ControlMode.PercentOutput, scaledLeft);
+    m_rob.set(ControlMode.PercentOutput, scaledRight);
   }
 
   // public Command leftSideForward() {
