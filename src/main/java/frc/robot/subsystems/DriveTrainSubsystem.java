@@ -5,7 +5,7 @@
 package frc.robot.subsystems;
 
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
-import edu.wpi.first.wpilibj2.command.Command;
+// import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.math.MathUtil;
 import frc.robot.DriveTrainConstants.PowerConstants;
 
@@ -20,14 +20,14 @@ public class DriveTrainSubsystem extends SubsystemBase {
   private final WPI_VictorSPX m_rafeal = new WPI_VictorSPX(OperatorConstants.RIGHT_FRONT_MOTOR);
   private final WPI_TalonSRX m_rob = new WPI_TalonSRX(OperatorConstants.RIGHT_BACK_MOTOR);
   private final WPI_TalonSRX m_libby = new WPI_TalonSRX(OperatorConstants.LEFT_BACK_MOTOR);
-  // private final double power = new double(PowerConstants.power);
+ 
 
 
   /** Creates a new DriveTrainSubsystem. */
   public DriveTrainSubsystem() {
 
     m_libby.setInverted(true);
-    // m_luffy.setInverted(true);
+   
     m_luffy.setInverted(true);
 
     m_luffy.follow(m_libby);
@@ -43,12 +43,6 @@ public class DriveTrainSubsystem extends SubsystemBase {
     m_libby.set(ControlMode.PercentOutput, scaledLeft);
     m_rob.set(ControlMode.PercentOutput, scaledRight);
   }
-
-  // public Command leftSideForward() {
-  //   return null;
-  // }
-
-
 
   @Override
   public void periodic() {

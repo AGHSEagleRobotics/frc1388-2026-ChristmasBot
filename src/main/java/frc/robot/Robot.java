@@ -17,6 +17,7 @@ public class Robot extends TimedRobot {
   private Command m_autonomousCommand;
 
   private final RobotContainer m_robotContainer;
+  //Not used but do keep. I doubt we'll ever use any of this though.
 
   /**
    * This function is run when the robot is first started up and should be used for any
