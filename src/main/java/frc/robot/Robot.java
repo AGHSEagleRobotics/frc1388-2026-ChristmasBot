@@ -17,6 +17,7 @@ public class Robot extends TimedRobot {
   private Command m_autonomousCommand;
 
   private final RobotContainer m_robotContainer;
+  //Not used but do keep. I doubt we'll ever use any of this though.
 
   /**
    * This function is run when the robot is first started up and should be used for any
@@ -51,16 +52,7 @@ public class Robot extends TimedRobot {
   @Override
   public void disabledPeriodic() {}
 
-  /** This autonomous runs the autonomous command selected by your {@link RobotContainer} class. */
-  @Override
-  public void autonomousInit() {
-    m_autonomousCommand = m_robotContainer.getAutonomousCommand();
-
-    // schedule the autonomous command (example)
-    if (m_autonomousCommand != null) {
-      CommandScheduler.getInstance().schedule(m_autonomousCommand);
-    }
-  }
+  /** This autonomous runs the autonomous command selected by your {@link RobotContainer} class.
 
   /** This function is called periodically during autonomous. */
   @Override
