@@ -43,8 +43,18 @@ public class DriveTrainSubsystem extends SubsystemBase {
     m_RBMotorController.set(ControlMode.PercentOutput, scaledRight);
   }
 
+  public void setRawPower(double leftPower, double rightPower) {
+  double clampedLeft = MathUtil.clamp(leftPower, -1.0, 1.0);
+  double clampedRight = MathUtil.clamp(rightPower, -1.0, 1.0);
+
+  m_LBMotorController.set(ControlMode.PercentOutput, clampedLeft);
+  m_RBMotorController.set(ControlMode.PercentOutput, clampedRight);
+}
+
+
   @Override
-  public void periodic() {
-    // This method will be called once per scheduler run
-  }
+public void periodic() {
+  DriveDashboard.update();
+}
+
 }

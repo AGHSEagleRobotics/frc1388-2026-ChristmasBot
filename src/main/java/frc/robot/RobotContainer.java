@@ -7,12 +7,18 @@ package frc.robot;
 // import frc.robot.DriveTrainConstants.OperatorConstants;
 import edu.wpi.first.wpilibj.XboxController;
 import edu.wpi.first.wpilibj2.command.Command;
+import edu.wpi.first.wpilibj2.command.Commands;
+import edu.wpi.first.wpilibj2.command.button.Trigger;
 // import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 // import edu.wpi.first.wpilibj2.command.button.Trigger;
 import frc.robot.subsystems.DriveTrainSubsystem;
+// Add this import at the top of RobotContainer.java:
+import frc.robot.commands.WiggleEmoteCommand;
+
 import frc.robot.commands.DriveCommands;
 import frc.robot.subsystems.DriveDashboard;
-
+// import frc.robot.DriveTrainConstants.EmoteConstants;
+import frc.robot.commands.SpinEmoteCommand;
 
 public class RobotContainer {
 
@@ -39,11 +45,28 @@ public class RobotContainer {
     configureBindings();
   }
 
-
   private void configureBindings() {
+  // Press X for Counterclockwise 360
+  new Trigger(driverController::getXButton).onTrue(
+    new SpinEmoteCommand(m_driveTrainSubsystem, false)
+  );
 
-    
-  }
+  // Press B for Clockwise 360
+  new Trigger(driverController::getBButton).onTrue(
+    new SpinEmoteCommand(m_driveTrainSubsystem, true)
+  );
+
+  // Press A to immediately cancel a spin and return to normal stick driving
+  new Trigger(driverController::getAButton).onTrue(
+    Commands.runOnce(() -> {}, m_driveTrainSubsystem)
+  );
+
+  new Trigger(driverController::getYButton).onTrue(
+  new WiggleEmoteCommand(m_driveTrainSubsystem)
+);
+}
+
+
 
   public Command getAutonomousCommand() {
     return null;
